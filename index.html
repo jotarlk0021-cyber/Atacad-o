@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atacadão dos Gigas — Tecnologia com Preço Justo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (Heading) e Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Efeito de Parallax Leve */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Variáveis e Classes de Neon Customizadas */
+        .shadow-neon-purple { box-shadow: 0 0 20px rgba(157, 78, 221, 0.4); }
+        .shadow-neon-green { box-shadow: 0 0 20px rgba(57, 255, 20, 0.4); }
+        .shadow-neon-cyan { box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+        .shadow-neon-orange { box-shadow: 0 0 20px rgba(255, 107, 0, 0.4); }
+        .shadow-neon-amber { box-shadow: 0 0 20px rgba(255, 183, 3, 0.4); }
+        .shadow-neon-magenta { box-shadow: 0 0 20px rgba(255, 0, 127, 0.4); }
+        .shadow-neon-coral { box-shadow: 0 0 20px rgba(255, 71, 71, 0.4); }
+        .shadow-neon-emerald { box-shadow: 0 0 20px rgba(0, 255, 135, 0.4); }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animações de Entrada (Scroll) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse para o Botão do WhatsApp */
+        @keyframes pulse-whatsapp {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(34, 197, 94, 0); }
+        }
+        .pulse-wa {
+            animation: pulse-whatsapp 2s infinite;
+        }
+        
+        /* Ajuste do scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-purple-600 selection:text-white overflow-x-hidden">
+
+    <!-- MENU STICKY -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="imagens/logo-mascote.jpg" alt="Atacadão dos Gigas" class="h-12 w-12 rounded-full border border-purple-500 shadow-neon-purple object-cover">
+                <span class="font-heading font-extrabold text-lg tracking-wider bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">ATACADÃO DOS GIGAS</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#" class="hover:text-white transition-colors">Início</a>
+                <a href="#planos-celular" class="hover:text-white transition-colors">Planos</a>
+                <a href="#como-funciona" class="hover:text-white transition-colors">Como Funciona</a>
+                <a href="#depoimentos" class="hover:text-white transition-colors">Depoimentos</a>
+                <a href="#parceiros" class="hover:text-white transition-colors">Parceiros</a>
+                <a href="#trabalhe-conosco" class="hover:text-white transition-colors">Trabalhe Conosco</a>
+                <a href="https://wa.me/5500000000000" target="_blank" class="bg-green-600 hover:bg-green-500 text-white px-5 py-2.5 rounded-full font-bold flex items-center gap-2 transition-transform hover:scale-105 shadow-md shadow-green-900/30">
+                    <i class="fab fa-whatsapp text-lg"></i> Fale no WhatsApp
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="xl:hidden text-slate-300 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-slate-950 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#" class="block py-2 text-slate-300 hover:text-white font-medium">Início</a>
+            <a href="#planos-celular" class="block py-2 text-slate-300 hover:text-white font-medium">Planos</a>
+            <a href="#como-funciona" class="block py-2 text-slate-300 hover:text-white font-medium">Como Funciona</a>
+            <a href="#depoimentos" class="block py-2 text-slate-300 hover:text-white font-medium">Depoimentos</a>
+            <a href="#parceiros" class="block py-2 text-slate-300 hover:text-white font-medium">Parceiros</a>
+            <a href="#trabalhe-conosco" class="block py-2 text-slate-300 hover:text-white font-medium">Trabalhe Conosco</a>
+            <a href="https://wa.me/5500000000000" target="_blank" class="w-full text-center bg-green-600 hover:bg-green-500 text-white px-5 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors">
+                <i class="fab fa-whatsapp text-lg"></i> Fale no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Roxo / Azul-elétrico) -->
+    <section class="relative min-h-[90vh] flex flex-col justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden parallax-bg" style="background-image: linear-gradient(180deg, rgba(2,6,23,0.85) 0%, rgba(15,23,42,0.95) 100%), url('imagens/hero-mascote-rua.jpg');">
+        <!-- Detalhes de iluminação neon de fundo -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="font-heading font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-tight mb-6">
+                ATACADÃO DOS GIGAS
+            </h1>
+            <p class="text-xl sm:text-2xl font-light text-slate-300 max-w-3xl mx-auto mb-8">
+                Tecnologia com preço justo que cabe no seu bolso. <br class="hidden sm:inline">
+                <span class="text-cyan-400 font-semibold">Aqui você fica porque gosta, não porque é obrigado.</span>
+            </p>
+
+            <!-- Grid de Garantias / Sem burocracia -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 max-w-4xl mx-auto">
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem SPC</span>
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem Fidelidade</span>
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem Contrato</span>
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem Multas</span>
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem Adesão</span>
+                <span class="bg-slate-900/80 border border-purple-500/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-purple-300">Sem Pegadinha</span>
+            </div>
+
+            <!-- Video Apresentação Container com Neon Border -->
+            <div class="max-w-3xl mx-auto mb-10 rounded-2xl overflow-hidden border border-purple-500/30 shadow-neon-purple bg-slate-950 relative group">
+                <video id="video-hero" class="w-full aspect-video object-cover" autoplay loop muted playsinline>
+                    <source src="videos/apresentacao-empresa.mp4" type="video/mp4">
+                    Seu navegador não suporta a tag de vídeo.
+                </video>
+                <!-- Botão de som personalizado flutuante -->
+                <button onclick="toggleMute('video-hero', 'btn-vol-hero')" id="btn-vol-hero" class="absolute bottom-4 right-4 bg-black/70 hover:bg-black/90 text-white rounded-full p-3 flex items-center justify-center transition-all z-20">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+
+            <div class="glass-card border-l-4 border-l-cyan-500 p-6 rounded-2xl max-w-2xl mx-auto mb-10 text-left">
+                <p class="text-slate-300 font-medium italic">
+                    "Sei que você já foi enganado por operadora antes. Aqui não tem letra miúda — <strong class="text-cyan-400 not-italic">você testa antes de pagar.</strong>"
+                </p>
+            </div>
+
+            <a href="#como-funciona" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold text-lg px-8 py-4 rounded-xl transition-all hover:scale-105 shadow-neon-purple">
+                Quero meu teste grátis <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- BARRA DE PROVA SOCIAL (Fundo Escuro, Números Neon) -->
+    <div class="bg-slate-900 border-y border-slate-800 py-8 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="font-heading font-black text-3xl sm:text-4xl text-[#39ff14] mb-1">+5.000</p>
+                    <p class="text-sm text-slate-400 font-medium uppercase tracking-wider">Clientes conectados</p>
+                </div>
+                <div>
+                    <p class="font-heading font-black text-3xl sm:text-4xl text-[#00f0ff] mb-1">100%</p>
+                    <p class="text-sm text-slate-400 font-medium uppercase tracking-wider">Cobertura Nacional</p>
+                </div>
+                <div>
+                    <p class="font-heading font-black text-3xl sm:text-4xl text-[#ff6b00] mb-1">24h</p>
+                    <p class="text-sm text-slate-400 font-medium uppercase tracking-wider">Suporte Todos os Dias</p>
+                </div>
+                <div>
+                    <p class="font-heading font-black text-3xl sm:text-4xl text-[#ff007f] mb-1">30 Dias</p>
+                    <p class="text-sm text-slate-400 font-medium uppercase tracking-wider">Garantia em todos planos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLANOS CELULAR (Verde Neon) -->
+    <section id="planos-celular" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-80 h-80 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#39ff14] font-semibold text-sm tracking-widest uppercase block mb-3">// PLANOS INDIVIDUAIS</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Planos para Celular</h2>
+                <div class="glass-card max-w-2xl mx-auto p-5 rounded-2xl border-l-4 border-l-[#39ff14] text-left">
+                    <p class="text-slate-300">
+                        <strong>Cansado de internet cortada?</strong> "Achou pouco 130GB para sua operadora atual? Aqui é rede liberada de verdade, sem 'internet que acaba antes do fim do mês'."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid de Planos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 130GB -->
+                <div class="glass-card rounded-3xl p-8 border border-green-500/20 hover:border-green-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-green flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="font-heading font-extrabold text-2xl text-white">Plano 130GB</h3>
+                                <p class="text-slate-400 text-sm mt-1">Navegação sem preocupação</p>
+                            </div>
+                            <span class="text-2xl text-[#39ff14]"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                        </div>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> 130 Gigas de Internet Dedicada</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Ligações Ilimitadas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Cobertura Nacional de qualidade</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Sem Fidelidade ou Multas</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">79,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20tenho%20interesse%20no%20Plano%20Celular%20de%20130GB." target="_blank" class="block text-center w-full bg-slate-900 border border-green-500 hover:bg-green-500 hover:text-black text-green-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Contratar ou Testar Grátis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 180GB -->
+                <div class="glass-card rounded-3xl p-8 border border-green-500/20 hover:border-green-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-green flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-green-500 text-black font-extrabold text-xs px-4 py-1 rounded-bl-xl tracking-wider uppercase">Mais Vendido</div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="font-heading font-extrabold text-2xl text-white">Plano 180GB</h3>
+                                <p class="text-slate-400 text-sm mt-1">Para usuários ativos</p>
+                            </div>
+                            <span class="text-2xl text-[#39ff14]"><i class="fa-solid fa-wifi"></i></span>
+                        </div>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> 180 Gigas de Internet Dedicada</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Ligações Ilimitadas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Cobertura Nacional de alta performance</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Sem burocracia ou fidelidade</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">89,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20tenho%20interesse%20no%20Plano%20Celular%20de%20180GB." target="_blank" class="block text-center w-full bg-green-500 hover:bg-green-400 text-black font-bold py-3.5 px-6 rounded-2xl transition-all shadow-md shadow-green-500/20">
+                            Contratar ou Testar Grátis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 250GB -->
+                <div class="glass-card rounded-3xl p-8 border border-green-500/20 hover:border-green-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-green flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="font-heading font-extrabold text-2xl text-white">Plano 250GB</h3>
+                                <p class="text-slate-400 text-sm mt-1">Uso profissional / Intenso</p>
+                            </div>
+                            <span class="text-2xl text-[#39ff14]"><i class="fa-solid fa-cloud-arrow-down"></i></span>
+                        </div>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> 250 Gigas de Internet de Ultra Velocidade</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Ligações Ilimitadas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Suporte prioritário incluso</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Sem consulta ao SPC/Serasa</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">99,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20tenho%20interesse%20no%20Plano%20Celular%20de%20250GB." target="_blank" class="block text-center w-full bg-slate-900 border border-green-500 hover:bg-green-500 hover:text-black text-green-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Contratar ou Testar Grátis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS CELULAR + MODEM 4G (Azul Ciano) -->
+    <section id="planos-modem-4g" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden bg-slate-900/40">
+        <div class="absolute bottom-1/2 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#00f0ff] font-semibold text-sm tracking-widest uppercase block mb-3">// INTERNET RESIDENCIAL & MÓVEL</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Planos Celular + Modem 4G</h2>
+                <div class="glass-card max-w-2xl mx-auto p-5 rounded-2xl border-l-4 border-l-[#00f0ff] text-left">
+                    <p class="text-slate-300">
+                        <strong>Sua família online sem engasgos:</strong> "Pensa que modem 4G não aguenta casa cheia? Com múltiplos pontos de wi-fi e canal dedicado para streaming, todo mundo assiste e navega ao mesmo tempo sem travar."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid de Planos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 550GB (1 ponto) -->
+                <div class="glass-card rounded-3xl p-8 border border-cyan-500/20 hover:border-cyan-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-cyan flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 550GB</h3>
+                        <p class="text-slate-400 text-sm mb-6">Para famílias e streaming leve</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Ligações inclusas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Suporte a Multi-operadoras</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Ideal para 1 Ponto Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Canais a cabo, filmes e séries incluídos</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Acesso YouTube Premium incluso</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">129,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%20550GB%20(1%20Ponto%20Wi-Fi)." target="_blank" class="block text-center w-full bg-slate-950 border border-cyan-500 hover:bg-cyan-500 hover:text-black text-cyan-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 550GB (2 pontos + IP Público) -->
+                <div class="glass-card rounded-3xl p-8 border border-cyan-500/20 hover:border-cyan-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-cyan flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-cyan-500 text-black font-extrabold text-xs px-4 py-1 rounded-bl-xl tracking-wider uppercase">Recomendado</div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 550GB + IP</h3>
+                        <p class="text-slate-400 text-sm mb-6">Para consoles de games e automação</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Ligações inclusas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> <strong>IP Público Dedicado</strong></li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Multi-operadoras</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Suporta até 2 Pontos Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Canais, Filmes, Séries e YouTube Premium</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">149,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%20550GB%20com%20IP%20Público%20e%202%20pontos." target="_blank" class="block text-center w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3.5 px-6 rounded-2xl transition-all shadow-md shadow-cyan-500/20">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 950GB -->
+                <div class="glass-card rounded-3xl p-8 border border-cyan-500/20 hover:border-cyan-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-cyan flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 950GB</h3>
+                        <p class="text-slate-400 text-sm mb-6">Máximo poder para residência e trabalho</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Ligações inclusas</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> <strong>IP Público + Link Dedicado</strong></li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Multi-operadoras</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Suporta até 4 Pontos Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyan-400"></i> Canais, Filmes, Séries e YouTube Premium</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">169,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%20950GB." target="_blank" class="block text-center w-full bg-slate-950 border border-cyan-500 hover:bg-cyan-500 hover:text-black text-cyan-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS MODEM 5G E AMPLIMAX (Laranja Vibrante) -->
+    <section id="planos-5g" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden">
+        <div class="absolute top-1/3 left-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#ff6b00] font-semibold text-sm tracking-widest uppercase block mb-3">// MÁXIMA POTÊNCIA E ÁREAS RURAIS</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Modem 5G e Amplimax</h2>
+                <div class="glass-card max-w-2xl mx-auto p-5 rounded-2xl border-l-4 border-l-[#ff6b00] text-left">
+                    <p class="text-slate-300">
+                        <strong>Solução definitiva para pequenas empresas e sítios:</strong> "Achou caro para empresa pequena? Com IP público e link dedicado você tem estabilidade de operadora grande pagando preço de atacado."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid de Planos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 2.000GB -->
+                <div class="glass-card rounded-3xl p-8 border border-orange-500/20 hover:border-orange-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-orange flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 2.000GB</h3>
+                        <p class="text-slate-400 text-sm mb-6">Ideal para pequenos comércios</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> IP Público + Link Dedicado</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Conexão estável para 5 pontos Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Canais de TV a cabo, filmes e séries</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Aplicativo de música integrado</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">199,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%202.000GB%20Modem%205G." target="_blank" class="block text-center w-full bg-slate-950 border border-orange-500 hover:bg-orange-500 hover:text-black text-orange-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3.500GB -->
+                <div class="glass-card rounded-3xl p-8 border border-orange-500/20 hover:border-orange-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-orange flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-orange-500 text-black font-extrabold text-xs px-4 py-1 rounded-bl-xl tracking-wider uppercase">Alta Performance</div>
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 3.500GB</h3>
+                        <p class="text-slate-400 text-sm mb-6">Excelente custo-benefício empresarial</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> IP Público + Link Dedicado</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Conexão estável para 7 pontos Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Canais de TV a cabo, filmes e séries</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Aplicativo de música integrado</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">229,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%203.500GB%20Modem%205G." target="_blank" class="block text-center w-full bg-orange-500 hover:bg-orange-400 text-black font-bold py-3.5 px-6 rounded-2xl transition-all shadow-md shadow-orange-500/20">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5.000GB -->
+                <div class="glass-card rounded-3xl p-8 border border-orange-500/20 hover:border-orange-500/60 transition-all hover:-translate-y-2 hover:shadow-neon-orange flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Plano 5.000GB</h3>
+                        <p class="text-slate-400 text-sm mb-6">Máxima capacidade para demandas extremas</p>
+                        <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> IP Público + Link Dedicado</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Conexão estável para 9 pontos Wi-Fi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Canais de TV a cabo, filmes e séries</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-400"></i> Aplicativo de música integrado</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-slate-400 text-sm">Mensal por apenas</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-black text-white">259,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20o%20Plano%205.000GB%20Modem%205G." target="_blank" class="block text-center w-full bg-slate-950 border border-orange-500 hover:bg-orange-500 hover:text-black text-orange-400 font-bold py-3.5 px-6 rounded-2xl transition-all">
+                            Garantir Plano
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO ATIVAR (Amarelo Âmbar) -->
+    <section id="como-funciona" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden bg-slate-900/20">
+        <div class="absolute bottom-1/4 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <img src="imagens/logo-alternativo.jpg" alt="Conectados vivemos muito melhor!" class="mx-auto h-24 w-24 rounded-full border border-amber-500 shadow-neon-amber mb-4 object-cover">
+                <span class="text-[#ffb703] font-semibold text-sm tracking-widest uppercase block mb-3">// PASSO A PASSO</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Peça seu teste grátis e só pague se realmente gostar</h2>
+                <p class="text-slate-300 max-w-xl mx-auto italic">
+                    "Com medo de pagar e não funcionar? Por isso você testa primeiro. <strong class="text-amber-400">Só paga se realmente curtir o resultado.</strong>"
+                </p>
+            </div>
+
+            <!-- Colunas Chip Físico vs eSIM -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Chip Físico SIM -->
+                <div class="glass-card rounded-3xl p-8 border border-amber-500/20 hover:border-amber-500/50 transition-all hover:shadow-neon-amber">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="bg-amber-500/20 text-[#ffb703] h-12 w-12 rounded-2xl flex items-center justify-center text-xl font-bold border border-amber-500/40">1</span>
+                        <h3 class="font-heading font-bold text-xl text-white">Como Ativar — Chip Físico SIM</h3>
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 1:</strong> Comprar 1 chip comum da operadora Vivo sem colocar crédito.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 2:</strong> Deixar o chip completamente lacrado (não destacar).</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 3:</strong> Fotografar o código de barras inteiro e nos enviar via WhatsApp. Aguarde a ativação que ocorre em um período médio de 1 a 3 horas.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Chip Virtual eSIM -->
+                <div class="glass-card rounded-3xl p-8 border border-amber-500/20 hover:border-amber-500/50 transition-all hover:shadow-neon-amber">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="bg-amber-500/20 text-[#ffb703] h-12 w-12 rounded-2xl flex items-center justify-center text-xl font-bold border border-amber-500/40">2</span>
+                        <h3 class="font-heading font-bold text-xl text-white">Como Ativar — Chip Virtual e-SIM</h3>
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 1:</strong> No discador do seu celular, digite o código <code class="bg-slate-900 px-2 py-0.5 rounded text-amber-400">*#06#</code>.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 2:</strong> Tire um print nítido da tela exibida (que contenha as informações de EID e IMEI do SIM 2) e envie para nós.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-400 mt-1"><i class="fa-solid fa-circle-dot"></i></span>
+                            <p class="text-slate-300"><strong class="text-white">Passo 3:</strong> Informe a marca e o modelo exato do seu aparelho celular para nossa equipe configurar.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20falar%20com%20um%20consultor%20para%20ativar%20meu%20teste." target="_blank" class="inline-block bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-lg px-8 py-4 rounded-xl transition-all hover:scale-105 shadow-neon-amber">
+                    Falar com um consultor agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS EXCLUSIVOS (Rosa Magenta) -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#ff007f] font-semibold text-sm tracking-widest uppercase block mb-3">// VANTAGENS DE SER GIGA</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Benefícios Exclusivos</h2>
+                <p class="text-slate-300 max-w-xl mx-auto">
+                    "Não é só internet de alta velocidade — é suporte humanizado de verdade e garantia de satisfação de verdade. Se não gostar, a gente resolve."
+                </p>
+            </div>
+
+            <!-- Grid de Benefícios -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto text-center">
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-infinity"></i></span>
+                    <h4 class="font-bold text-white mb-1">Internet Infinita</h4>
+                    <p class="text-xs text-slate-400">Sem quedas abruptas ou reduções absurdas</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-phone-volume"></i></span>
+                    <h4 class="font-bold text-white mb-1">Ligações Ilimitadas</h4>
+                    <p class="text-xs text-slate-400">Fale com qualquer operadora do Brasil</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h4 class="font-bold text-white mb-1">APN Privados</h4>
+                    <p class="text-xs text-slate-400">Segurança de nível corporativo na sua rede</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-gift"></i></span>
+                    <h4 class="font-bold text-white mb-1">Internet Grátis</h4>
+                    <p class="text-xs text-slate-400">Consiga bônus indicando novos amigos</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-wifi"></i></span>
+                    <h4 class="font-bold text-white mb-1">Wi-Fi Grátis</h4>
+                    <p class="text-xs text-slate-400">Aparelhos configurados para roteamento</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-network-wired"></i></span>
+                    <h4 class="font-bold text-white mb-1">Multi-operadoras</h4>
+                    <p class="text-xs text-slate-400">Redundância inteligente de conexões</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-tv"></i></span>
+                    <h4 class="font-bold text-white mb-1">TV a Cabo & Filmes</h4>
+                    <p class="text-xs text-slate-400">Mais de 10.000 títulos para streaming</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/10 hover:border-pink-500/40 transition-all hover:shadow-neon-magenta">
+                    <span class="text-3xl text-[#ff007f] block mb-3"><i class="fa-solid fa-headset"></i></span>
+                    <h4 class="font-bold text-white mb-1">Suporte 24h</h4>
+                    <p class="text-xs text-slate-400">Time pronto para te apoiar em qualquer hora</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS DE CLIENTES (Carrossel com Glassmorphism) -->
+    <section id="depoimentos" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal bg-slate-900/60 overflow-hidden">
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-purple-400 font-semibold text-sm tracking-widest uppercase block mb-3">// QUEM USA RECOMENDA</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">Depoimentos Reais</h2>
+            </div>
+
+            <!-- Carrossel Container -->
+            <div class="relative overflow-hidden">
+                <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out">
+                    <!-- Slide 1 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass-card p-8 rounded-3xl border border-purple-500/20 text-center">
+                            <div class="flex justify-center text-yellow-400 mb-4 gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg sm:text-xl text-slate-200 italic mb-6">
+                                "Testei antes de pagar, como prometeram, e nunca mais voltei para a operadora antiga. Velocidade incrível!"
+                            </p>
+                            <h4 class="font-bold text-white">Ricardo S.</h4>
+                            <span class="text-xs text-slate-400">São Paulo, SP</span>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass-card p-8 rounded-3xl border border-purple-500/20 text-center">
+                            <div class="flex justify-center text-yellow-400 mb-4 gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg sm:text-xl text-slate-200 italic mb-6">
+                                "Ativei no e-SIM em menos de 1 hora, sem sair de casa. O atendimento deles pelo WhatsApp é muito rápido!"
+                            </p>
+                            <h4 class="font-bold text-white">Amanda Costa</h4>
+                            <span class="text-xs text-slate-400">Belo Horizonte, MG</span>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass-card p-8 rounded-3xl border border-purple-500/20 text-center">
+                            <div class="flex justify-center text-yellow-400 mb-4 gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg sm:text-xl text-slate-200 italic mb-6">
+                                "Uso para trabalhar e para assistir com a família, nunca trava. O modem 4G deu conta do recado muito bem."
+                            </p>
+                            <h4 class="font-bold text-white">Carlos Eduardo</h4>
+                            <span class="text-xs text-slate-400">Curitiba, PR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles do Carrossel -->
+                <div class="flex justify-center gap-4 mt-8">
+                    <button id="prev-slide" class="bg-slate-800 hover:bg-slate-700 text-white h-10 w-10 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button id="next-slide" class="bg-slate-800 hover:bg-slate-700 text-white h-10 w-10 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/5500000000000?text=Quero%20ser%20o%20próximo%20cliente%20satisfeito" target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-8 py-4 rounded-xl transition-transform hover:scale-105">
+                    Quero ser o próximo cliente satisfeito
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Acordeão) -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative reveal max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-cyan-400 font-semibold text-sm tracking-widest uppercase block mb-3">// SUPORTE E DÚVIDAS</span>
+            <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">Perguntas Frequentes</h2>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors">
+                    <span>Preciso pagar algo pra testar?</span>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <p class="px-6 pb-5 text-slate-300 text-sm leading-relaxed">
+                        Não. Você solicita o teste inteiramente grátis e só realiza o pagamento se realmente aprovar o funcionamento e quiser continuar com o plano ativo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors">
+                    <span>Tem fidelidade ou multa se eu cancelar?</span>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <p class="px-6 pb-5 text-slate-300 text-sm leading-relaxed">
+                        Nos planos próprios do Grupo Atacadão dos Gigas não existe qualquer tipo de fidelidade, contrato ou multa de rescisão. Alguns planos específicos de parceiros integrados (como VERO, Federal Net e Claro Free) possuem cláusulas de fidelidade que são detalhadamente informadas antes da contratação no próprio descritivo do plano.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors">
+                    <span>Funciona em qualquer celular?</span>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <p class="px-6 pb-5 text-slate-300 text-sm leading-relaxed">
+                        Sim! Nossos serviços são compatíveis com praticamente todos os modelos de celular homologados, funcionando tanto por chip físico (Nano SIM) quanto pela moderna tecnologia de chip virtual e-SIM.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors">
+                    <span>Quanto tempo leva para ativar?</span>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <p class="px-6 pb-5 text-slate-300 text-sm leading-relaxed">
+                        O tempo médio estimado para ativação completa fica entre 1 e 3 horas úteis após o envio das informações de cadastro e ativação estarem totalmente validadas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors">
+                    <span>Tem suporte se der algum problema?</span>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <p class="px-6 pb-5 text-slate-300 text-sm leading-relaxed">
+                        Com certeza. Oferecemos suporte humanizado 24h por dia, todos os dias do ano, além de garantirmos 30 dias de cobertura contra qualquer defeito de sinal em todas as assinaturas vigentes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMPRESAS PARCEIRAS -->
+    <section id="parceiros" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal bg-slate-900/40 text-center overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <img src="imagens/logo-alternativo.jpg" alt="Parceria Oficial" class="mx-auto h-24 w-24 rounded-full border border-purple-500/30 mb-6 object-cover">
+            <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Empresas Parceiras Oficiais</h2>
+            <p class="text-slate-400 max-w-xl mx-auto mb-12">
+                "Não trabalhamos com operadoras piratas. São empresas reais e consolidadas no mercado atuando em parceria direta com o Grupo Atacadão dos Gigas."
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-75 max-w-4xl mx-auto">
+                <div class="glass-card p-6 rounded-2xl w-full text-center hover:opacity-100 transition-opacity">
+                    <span class="font-heading font-bold text-[#ff4747] text-2xl tracking-wider">VERO</span>
+                    <p class="text-xs text-slate-400 mt-1">Multi-operadora TIM/Claro</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl w-full text-center hover:opacity-100 transition-opacity">
+                    <span class="font-heading font-bold text-[#ff4747] text-2xl tracking-wider">Federal Net</span>
+                    <p class="text-xs text-slate-400 mt-1">Parceiro Oficial</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl w-full text-center hover:opacity-100 transition-opacity">
+                    <span class="font-heading font-bold text-[#ff4747] text-2xl tracking-wider">TIM</span>
+                    <p class="text-xs text-slate-400 mt-1">TIM Black e Conect</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl w-full text-center hover:opacity-100 transition-opacity">
+                    <span class="font-heading font-bold text-[#ff4747] text-2xl tracking-wider">CLARO</span>
+                    <p class="text-xs text-slate-400 mt-1">Conect Claro e Free</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS PARCEIROS (Coral Red) -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden">
+        <div class="absolute top-1/2 right-0 w-80 h-80 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#ff4747] font-semibold text-sm tracking-widest uppercase block mb-3">// ESCOLHA SUA OPERADORA DE PREFERÊNCIA</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Planos Parceiros</h2>
+                <div class="glass-card max-w-2xl mx-auto p-5 rounded-2xl border-l-4 border-l-[#ff4747] text-left mb-10">
+                    <p class="text-slate-300">
+                        <strong>Prefere continuar com quem você já conhece?</strong> "Sem problemas! Aqui você contrata planos das maiores operadoras com preços especiais de grupo empresarial."
+                    </p>
+                </div>
+
+                <!-- Vídeo de Planos Parceiros -->
+                <div class="max-w-2xl mx-auto mb-16 rounded-2xl overflow-hidden border border-red-500/30 shadow-neon-coral bg-slate-950 relative">
+                    <video id="video-parceiros" class="w-full aspect-video object-cover" autoplay loop muted playsinline>
+                        <source src="videos/planos-parceiros.mp4" type="video/mp4">
+                    </video>
+                    <button onclick="toggleMute('video-parceiros', 'btn-vol-parceiros')" id="btn-vol-parceiros" class="absolute bottom-4 right-4 bg-black/70 hover:bg-black/90 text-white rounded-full p-3 flex items-center justify-center transition-all z-20">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estrutura de Tabelas/Cards de Planos Parceiros -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- VERO & Federal Net -->
+                <div class="space-y-8">
+                    <!-- VERO -->
+                    <div class="glass-card p-6 rounded-3xl border border-red-500/20">
+                        <div class="border-b border-slate-800 pb-4 mb-4 flex justify-between items-center">
+                            <h3 class="font-heading font-bold text-xl text-white">VERO Multi-operadora</h3>
+                            <span class="bg-[#ff4747]/10 text-[#ff4747] text-xs font-bold px-3 py-1 rounded-full border border-red-500/30">TIM + CLARO</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-2xl text-white">Plano 60GB</h4>
+                                <p class="text-xs text-slate-400 mt-1">Ligações inclusas, envio físico do chip e documentação. Fidelidade de 12 meses.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400">Mensal</span>
+                                <p class="text-3xl font-black text-[#ff4747]">R$49,90</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Quero%20saber%20mais%20sobre%20o%20plano%2060GB%20da%20VERO" target="_blank" class="block text-center w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition-colors border border-slate-800">Contratar VERO</a>
+                    </div>
+
+                    <!-- Federal Net -->
+                    <div class="glass-card p-6 rounded-3xl border border-red-500/20">
+                        <div class="border-b border-slate-800 pb-4 mb-4 flex justify-between items-center">
+                            <h3 class="font-heading font-bold text-xl text-white">Federal Net — TIM & Claro</h3>
+                            <span class="bg-[#ff4747]/10 text-[#ff4747] text-xs font-bold px-3 py-1 rounded-full border border-red-500/30">Fidelidade de 1 Mês</span>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- TIM 100GB -->
+                            <div class="flex justify-between items-center border-b border-slate-800/50 pb-3">
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Plano TIM 100GB</h5>
+                                    <p class="text-xs text-slate-400">Ligações, chip e documentos inclusos</p>
+                                </div>
+                                <span class="font-black text-white">R$ 69,90</span>
+                            </div>
+                            <!-- TIM 200GB -->
+                            <div class="flex justify-between items-center border-b border-slate-800/50 pb-3">
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Plano TIM 200GB</h5>
+                                    <p class="text-xs text-slate-400">Redes sociais ilimitadas + ligações</p>
+                                </div>
+                                <span class="font-black text-white">R$ 159,90</span>
+                            </div>
+                            <!-- Claro 80GB -->
+                            <div class="flex justify-between items-center border-b border-slate-800/50 pb-3">
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Plano Claro 80GB</h5>
+                                    <p class="text-xs text-slate-400">Ligações, chip e documentos inclusos</p>
+                                </div>
+                                <span class="font-black text-white">R$ 69,90</span>
+                            </div>
+                            <!-- Claro 150GB -->
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Plano Claro 150GB</h5>
+                                    <p class="text-xs text-slate-400">Ligações, chip e documentos inclusos</p>
+                                </div>
+                                <span class="font-black text-white">R$ 99,90</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Quero%20saber%20mais%20sobre%20os%20planos%20da%20Federal%20Net" target="_blank" class="block text-center w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition-colors border border-slate-800 mt-6">Consultar Federal Net</a>
+                    </div>
+                </div>
+
+                <!-- TIM Black & Conect Claro & Claro Free -->
+                <div class="space-y-8">
+                    <!-- TIM Black -->
+                    <div class="glass-card p-6 rounded-3xl border border-red-500/20">
+                        <div class="border-b border-slate-800 pb-4 mb-4 flex justify-between items-center">
+                            <h3 class="font-heading font-bold text-xl text-white">TIM Black</h3>
+                            <span class="bg-[#ff4747]/10 text-[#ff4747] text-xs font-bold px-3 py-1 rounded-full border border-red-500/30">Sem Fidelidade</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-2xl text-white">Plano TIM 70GB</h4>
+                                <p class="text-xs text-slate-400 mt-1">FB, Insta, WhatsApp, Waze, YouTube e TikTok ilimitados. Ativa direto no seu chip pré atual.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400">Mensal</span>
+                                <p class="text-3xl font-black text-[#ff4747]">R$99,90</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Gostaria%20de%20ativar%20o%20TIM%20Black%20de%2070GB" target="_blank" class="block text-center w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition-colors border border-slate-800">Ativar TIM Black</a>
+                    </div>
+
+                    <!-- Claro Free & Conect Claro -->
+                    <div class="glass-card p-6 rounded-3xl border border-red-500/20">
+                        <div class="border-b border-slate-800 pb-4 mb-4">
+                            <h3 class="font-heading font-bold text-xl text-white">Conect Claro & Claro Free</h3>
+                        </div>
+                        
+                        <!-- Claro Free -->
+                        <div class="mb-6 bg-slate-950/60 p-4 rounded-xl border border-red-500/10">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Claro Free 240GB + 120GB Noturno</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Envio físico do chip. Fidelidade de 1 ano.</p>
+                                </div>
+                                <span class="font-black text-[#ff4747] text-lg">R$ 149,90</span>
+                            </div>
+                        </div>
+
+                        <!-- Conect Claro (Dropdown/Lista expandida) -->
+                        <h4 class="font-bold text-xs text-slate-400 tracking-widest uppercase mb-3">Conect Claro (Sem Fidelidade)</h4>
+                        <div class="max-h-48 overflow-y-auto space-y-2 pr-2">
+                            <div class="flex justify-between text-xs border-b border-slate-800/40 pb-1.5">
+                                <span class="text-slate-300">Plano 15GB</span>
+                                <span class="text-white font-semibold">R$ 49,90 <span class="text-[10px] text-slate-400">(+10GB por R$19,90)</span></span>
+                            </div>
+                            <div class="flex justify-between text-xs border-b border-slate-800/40 pb-1.5">
+                                <span class="text-slate-300">Plano 30GB</span>
+                                <span class="text-white font-semibold">R$ 49,90 <span class="text-[10px] text-slate-400">(+10GB por R$15,00)</span></span>
+                            </div>
+                            <div class="flex justify-between text-xs border-b border-slate-800/40 pb-1.5">
+                                <span class="text-slate-300">Plano 35GB</span>
+                                <span class="text-white font-semibold">R$ 69,90 <span class="text-[10px] text-slate-400">(+10GB por R$19,90)</span></span>
+                            </div>
+                            <div class="flex justify-between text-xs border-b border-slate-800/40 pb-1.5">
+                                <span class="text-slate-300">Plano 70GB</span>
+                                <span class="text-white font-semibold">R$ 89,90 <span class="text-[10px] text-slate-400">(+10GB por R$19,90)</span></span>
+                            </div>
+                            <div class="flex justify-between text-xs border-b border-slate-800/40 pb-1.5">
+                                <span class="text-slate-300">Plano 140GB</span>
+                                <span class="text-white font-semibold">R$ 129,90 <span class="text-[10px] text-slate-400">(+10GB por R$19,90)</span></span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300">Plano 250GB</span>
+                                <span class="text-white font-semibold">R$ 179,90 <span class="text-[10px] text-slate-400">(+10GB por R$19,90)</span></span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5500000000000?text=Quero%20saber%20mais%20sobre%20os%20planos%20Conect%20Claro" target="_blank" class="block text-center w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition-colors border border-slate-800 mt-6">Consultar Claro</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRABALHE CONOSCO (Verde Esmeralda) -->
+    <section id="trabalhe-conosco" class="py-24 px-4 sm:px-6 lg:px-8 relative reveal overflow-hidden bg-slate-900/60">
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-[#00ff87] font-semibold text-sm tracking-widest uppercase block mb-3">// VENHA FATURAR CONOSCO</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white mb-6">Trabalhe Conosco</h2>
+                <div class="glass-card max-w-2xl mx-auto p-5 rounded-2xl border-l-4 border-l-[#00ff87] text-left">
+                    <p class="text-slate-300">
+                        <strong>Faça sua própria rotina:</strong> "Achou que precisa de experiência ou investimento inicial para começar? O investimento é totalmente zero — você só precisa de força de vontade e um celular. O pagamento das suas comissões é diário."
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Benefícios da vaga / Flyer -->
+                <div>
+                    <h3 class="font-heading font-extrabold text-2xl text-white mb-6">Seja um Distribuidor Giga</h3>
+                    <p class="text-slate-300 mb-8">
+                        Basta ter disposição, boa comunicação e ser responsável. Venda pacotes de gigas ilimitados em todo o território nacional e monte sua renda principal ou extra.
+                    </p>
+
+                    <!-- Lista de Vantagens -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00ff87] text-xl"><i class="fa-regular fa-money-bill-1"></i></span>
+                            <span class="text-slate-200 text-sm font-medium">Altos Ganhos por Venda</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00ff87] text-xl"><i class="fa-solid fa-piggy-bank"></i></span>
+                            <span class="text-slate-200 text-sm font-medium">Investimento Inicial Zero</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00ff87] text-xl"><i class="fa-solid fa-credit-card"></i></span>
+                            <span class="text-slate-200 text-sm font-medium">Pagamento Diário</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00ff87] text-xl"><i class="fa-solid fa-user-gear"></i></span>
+                            <span class="text-slate-200 text-sm font-medium">Suporte Técnico 24h</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5500000000000?text=Quero%20trabalhar%20com%20a%20Atacadão%20dos%20Gigas" target="_blank" class="inline-block w-full sm:w-auto text-center bg-[#00ff87] hover:bg-emerald-400 text-black font-extrabold text-lg px-8 py-4 rounded-xl transition-all hover:scale-105 shadow-neon-emerald">
+                        Quero faturar com o Atacadão <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Vídeo e Flyer de Recrutamento -->
+                <div class="space-y-6">
+                    <div class="rounded-2xl overflow-hidden border border-emerald-500/20 shadow-neon-emerald bg-slate-950 relative">
+                        <video id="video-trabalho" class="w-full aspect-video object-cover" autoplay loop muted playsinline>
+                            <source src="videos/trabalhe-conosco.mp4" type="video/mp4">
+                        </video>
+                        <button onclick="toggleMute('video-trabalho', 'btn-vol-trabalho')" id="btn-vol-trabalho" class="absolute bottom-4 right-4 bg-black/70 hover:bg-black/90 text-white rounded-full p-3 flex items-center justify-center transition-all z-20">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                    </div>
+                    <img src="imagens/trabalhe-conosco.jpg" alt="Estamos Contratando" class="w-full rounded-2xl border border-slate-800">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL (Roxo / Azul-elétrico) -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden bg-slate-950 border-t border-slate-900">
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <img src="imagens/logo-mascote.jpg" alt="Atacadão dos Gigas" class="mx-auto h-28 w-28 rounded-full border border-purple-500 shadow-neon-purple mb-8 object-cover">
+            <h2 class="font-heading font-black text-4xl sm:text-6xl text-white mb-6">Ainda com alguma dúvida? <br>Fale com a gente agora.</h2>
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">Solicite o seu teste totalmente grátis, sem qualquer compromisso, taxas de ativação ou cláusulas escondidas.</p>
+            <a href="https://wa.me/5500000000000?text=Olá,%20gostaria%20de%20esclarecer%20algumas%20dúvidas" target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-extrabold text-xl px-12 py-5 rounded-2xl transition-all hover:scale-105 shadow-neon-purple">
+                Falar no WhatsApp agora <i class="fab fa-whatsapp ml-2 text-2xl align-middle"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <!-- Branding -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="imagens/logo-mascote.jpg" alt="Mascote" class="h-10 w-10 rounded-full border border-purple-500 object-cover">
+                    <span class="font-heading font-black text-white tracking-wider">ATACADÃO</span>
+                </div>
+                <p class="text-slate-400 text-sm">"Conectados vivemos muito melhor!"</p>
+                <div class="flex gap-4 text-slate-400">
+                    <a href="https://instagram.com/atacadaodosgigas" target="_blank" class="hover:text-white transition-colors text-lg"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:contato@atacadaodosgigas.com" class="hover:text-white transition-colors text-lg"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Links Rápidos -->
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4">Navegação rápida</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Início</a></li>
+                    <li><a href="#planos-celular" class="hover:text-white transition-colors">Planos Giga</a></li>
+                    <li><a href="#como-funciona" class="hover:text-white transition-colors">Como Funciona</a></li>
+                    <li><a href="#depoimentos" class="hover:text-white transition-colors">Depoimentos</a></li>
+                    <li><a href="#parceiros" class="hover:text-white transition-colors">Operadoras Parceiras</a></li>
+                    <li><a href="#trabalhe-conosco" class="hover:text-white transition-colors">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+
+            <!-- Suporte e Contato -->
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4">Atendimento e Suporte</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-headset text-purple-400"></i> Suporte 24 Horas</li>
+                    <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-purple-400"></i> WhatsApp de Vendas</li>
+                    <li class="flex items-center gap-2"><i class="fa-regular fa-envelope text-purple-400"></i> contato@atacadaodosgigas.com</li>
+                </ul>
+            </div>
+
+            <!-- Selos de Confiança -->
+            <div class="space-y-4">
+                <h4 class="font-bold text-white text-sm">Garantias e Proteção</h4>
+                <div class="flex flex-col gap-2.5 text-xs text-slate-400">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-lock text-green-500"></i> 🔒 Compra totalmente segura</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-shield-check text-green-500"></i> ✅ Garantia de 30 dias inclusa</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-user-shield text-green-500"></i> 🛡️ Proteção de dados assegurada</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+            <p>© <span id="current-year"></span> Atacadão dos Gigas — Todos os direitos reservados.</p>
+            <p class="mt-2 sm:mt-0">Desenvolvido com tecnologia de ponta e foco no usuário.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20testar%20a%20internet%20grátis%20Atacadão." target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-400 text-white h-14 w-14 rounded-full flex items-center justify-center text-3xl shadow-xl pulse-wa transition-transform hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS INTERATIVOS -->
+    <script>
+        // Menu Mobile Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Controle de Áudio dos Vídeos Autoplay
+        function toggleMute(videoId, buttonId) {
+            const video = document.getElementById(videoId);
+            const button = document.getElementById(buttonId);
+            if (video.muted) {
+                video.muted = false;
+                button.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+            } else {
+                video.muted = true;
+                button.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+            }
+        }
+
+        // Accordion FAQ
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const chevron = toggle.querySelector('.fa-chevron-down');
+                
+                // Fecha outros acordeões abertos
+                document.querySelectorAll('.faq-content').forEach(otherContent => {
+                    if (otherContent !== content && otherContent.style.maxHeight !== '0px') {
+                        otherContent.style.maxHeight = '0px';
+                        otherContent.previousElementSibling.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                if (content.style.maxHeight === '0px' || !content.style.maxHeight) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    chevron.style.transform = 'rotate(180deg)';
+                } else {
+                    content.style.maxHeight = '0px';
+                    chevron.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Carrossel de Depoimentos
+        const track = document.getElementById('carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.getElementById('next-slide');
+        const prevButton = document.getElementById('prev-slide');
+        let currentIndex = 0;
+
+        function updateCarouselPosition() {
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+
+        nextButton.addEventListener('click', () => {
+            if (currentIndex < slides.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // Volta para o primeiro
+            }
+            updateCarouselPosition();
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = slides.length - 1; // Vai para o último
+            }
+            updateCarouselPosition();
+        });
+
+        // Responsividade do carrossel ao redimensionar tela
+        window.addEventListener('resize', updateCarouselPosition);
+
+        // Animação de surgimento gradual (Reveal on scroll)
+        const reveals = document.querySelectorAll('.reveal');
+        function handleReveal() {
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 120;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleReveal);
+        handleReveal(); // Executa uma vez no load inicial
+
+        // Define ano atual dinâmico no footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
